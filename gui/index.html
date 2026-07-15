@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Candidate Operator</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="page">
+      <aside class="sidebar">
+        <div class="sidebarCard toolbarCard">
+          <div class="sectionLabel">Controls</div>
+          <div class="actions">
+            <button id="importBtn" class="button">Refresh jobs</button>
+            <button id="refreshBtn" class="button secondary">Reload</button>
+            <button id="notifyBtn" class="button secondary">Enable alerts</button>
+          </div>
+          <div id="timestamp" class="metaLine"></div>
+        </div>
+
+        <div class="sidebarCard">
+          <div class="sectionLabel">Overview</div>
+          <div id="stats" class="propertyList"></div>
+        </div>
+
+        <div class="sidebarCard">
+          <div class="sectionLabel">Due now</div>
+          <div id="dueList" class="stackList"></div>
+        </div>
+      </aside>
+
+      <main class="content">
+        <section class="docSection heroSection">
+          <div class="sectionHeader">
+            <div>
+              <div class="kicker">Candidate cockpit</div>
+              <h2>Operate the search from one control surface</h2>
+            </div>
+          </div>
+          <div id="candidateCockpit" class="cockpitGrid"></div>
+        </section>
+
+        <section class="docSection">
+          <div class="sectionHeader">
+            <div>
+              <div class="kicker">Decision lanes</div>
+              <h2>What to push now, what to tailor, what to keep warm</h2>
+            </div>
+          </div>
+          <div id="opportunityLanes" class="laneGrid"></div>
+        </section>
+
+        <section class="docSection">
+          <div class="sectionHeader">
+            <div>
+              <div class="kicker">Attention</div>
+              <h2>What needs your eyes first</h2>
+            </div>
+          </div>
+          <div id="alertsList" class="stackList"></div>
+        </section>
+
+        <section class="docSection">
+          <div class="sectionHeader">
+            <div>
+              <div class="kicker">Discovery</div>
+              <h2>Discovery leads to review</h2>
+            </div>
+          </div>
+          <div id="discoveryFeed" class="stackList"></div>
+        </section>
+
+        <section class="docSection">
+          <div class="sectionHeader">
+            <div>
+              <div class="kicker">Outreach</div>
+              <h2>Connection stage</h2>
+            </div>
+          </div>
+          <div id="connectionList" class="stackList"></div>
+        </section>
+
+        <section class="docSection">
+          <div class="sectionHeader">
+            <div>
+              <div class="kicker">Submitted</div>
+              <h2>Applied roles</h2>
+            </div>
+          </div>
+          <div id="appliedBuckets" class="stackList"></div>
+        </section>
+
+        <section class="docSection">
+          <div class="sectionHeader">
+            <div>
+              <div class="kicker">Priority queue</div>
+              <h2>Applications to push</h2>
+            </div>
+          </div>
+          <div id="applyQueue" class="queueList"></div>
+        </section>
+
+        <section class="docSection">
+          <div class="sectionHeader">
+            <div>
+              <div class="kicker">Selected role</div>
+              <h2 id="packTitle">Application packet</h2>
+            </div>
+          </div>
+          <div id="packBody" class="packBody">
+            <div class="emptyState">Choose a role from the queue to load tailored answers and status controls.</div>
+          </div>
+        </section>
+
+        <section class="docSection">
+          <div class="sectionHeader">
+            <div>
+              <div class="kicker">Status board</div>
+              <h2>Pipeline by phase</h2>
+            </div>
+          </div>
+          <details class="sectionCollapse">
+            <summary>Open pipeline</summary>
+            <div class="collapseBody">
+              <div id="phaseSummary" class="phaseSummary"></div>
+              <div id="board" class="board"></div>
+            </div>
+          </details>
+        </section>
+
+        <section class="docSection">
+          <div class="sectionHeader">
+            <div>
+              <div class="kicker">History</div>
+              <h2>Recent updates</h2>
+            </div>
+          </div>
+          <details class="sectionCollapse">
+            <summary>Open recent updates</summary>
+            <div class="collapseBody">
+              <div id="activityList" class="stackList"></div>
+            </div>
+          </details>
+        </section>
+
+        <section class="docSection">
+          <div class="sectionHeader">
+            <div>
+              <div class="kicker">Candidate materials</div>
+              <h2>Profile, links, and packet context</h2>
+            </div>
+          </div>
+          <div id="memorySummary" class="stackList"></div>
+        </section>
+
+        <section class="docSection">
+          <div class="sectionHeader">
+            <div>
+              <div class="kicker">Database</div>
+              <h2>All tracked roles</h2>
+            </div>
+          </div>
+          <details class="sectionCollapse">
+            <summary>Open full role database</summary>
+            <div class="collapseBody">
+              <div class="tableWrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Company</th>
+                      <th>Role</th>
+                      <th>Status</th>
+                      <th>Fit</th>
+                      <th>Next</th>
+                    </tr>
+                  </thead>
+                  <tbody id="jobsTable"></tbody>
+                </table>
+              </div>
+            </div>
+          </details>
+        </section>
+      </main>
+    </div>
+
+    <div id="toast" class="toast" aria-live="polite"></div>
+    <script src="/app.js" defer></script>
+  </body>
+</html>
